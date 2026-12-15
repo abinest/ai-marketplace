@@ -11,10 +11,9 @@ for (const plugin of readdirSync("plugins", { withFileTypes: true }).filter((ent
   for (const file of PLUGIN_MANIFESTS) {
     const path = join(dir, file);
     if (!existsSync(path)) continue;
-    const manifest = JSON.parse(readFileSync(path, "utf8"));
-    if (manifest.version === version) continue;
-    manifest.version = version;
-    writeFileSync(path, `${JSON.stringify(manifest, null, 2)}\n`);
+    const text = readFileSync(path, "utf8");
+    if (JSON.parse(text).version === version) continue;
+    writeFileSync(path, text.replace(/("version"\s*:\s*)"[^"]*"/, `$1"${version}"`));
     console.log(`${path}: ${version}`);
   }
 }
