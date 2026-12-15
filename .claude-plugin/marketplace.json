@@ -10,9 +10,9 @@
     {
       "name": "abinest",
       "source": "./plugins/abinest",
-      "description": "Skills for abinest contributors: open issues and pull requests that follow the organization's conventions.",
+      "description": "Skills and agents for abinest contributors: issues, pull requests, code comments, docs impact and convention reviews that follow the organization's rules.",
       "category": "development",
-      "tags": ["github", "issues", "pull-requests", "conventions"]
+      "tags": ["github", "issues", "pull-requests", "conventions", "code-review", "documentation"]
     }
   ]
 }

@@ -41,6 +41,8 @@ For a large diff, read the files that carry the behavior and skip generated ones
 
 Look at the repository's contribution guide and agent instructions for things a pull request must include, such as a changeset or a documentation update. If something is missing, say so and offer to write it. Write nothing without approval, and put new files through the commit question in step 1. If the user declines, continue.
 
+For documentation, follow steps 1 to 3 of the `check-docs-impact` skill on the branch, in a subagent if the agent has one for it (`docs-impact-checker` in Claude Code). Pages that need a change and are not updated in this pull request go into the body, next to the template's docs item if it has one, so the reviewer sees them.
+
 ## 4. Draft
 
 Read the repository's own conventions every time instead of assuming them:

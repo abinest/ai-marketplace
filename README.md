@@ -33,6 +33,18 @@ To offer the plugin to everyone who opens a repository, add this to the reposito
 | `abinest:create-issue` | Drafts an issue in the right repository with its type, labels, milestone and relationships, and opens it after approval. |
 | `abinest:create-pr` | Drafts a pull request for the current branch from the whole diff and the repository's template, and opens it after approval. |
 | `abinest:create-skill` | Writes or revises a skill in the right place, here or in one repository's `.agents/skills/`. |
+| `abinest:code-comments` | Applies the organization's comment rules: no comment by default, only why and never what. |
+| `abinest:check-docs-impact` | Finds the `abinest/docs` pages a change makes wrong or incomplete, and says what each needs. |
+| `abinest:review-conventions` | Reviews a diff against the repository's own written rules and reports each violation with the rule it breaks. |
+
+## Agents
+
+Claude Code subagents that run a skill in their own context and return only the result.
+
+| Agent | Runs | Use |
+| --- | --- | --- |
+| `abinest:convention-reviewer` | `review-conventions`, `code-comments` | After a change, before the pull request |
+| `abinest:docs-impact-checker` | `check-docs-impact` | Before the pull request; `create-pr` uses it |
 
 Skills about the code of one repository live in that repository, not here.
 
