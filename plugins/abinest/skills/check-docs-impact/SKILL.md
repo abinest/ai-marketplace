@@ -5,13 +5,21 @@ description: Find which pages of the abinest documentation a change makes wrong 
 
 # Check docs impact
 
-User-facing documentation lives in `abinest/docs` (VitePress, published at https://abinest.github.io/docs). READMEs stay short: what a package is, how to install or run it, and a link to the docs. Reference material never moves back into a README.
+User-facing documentation lives in `abinest/docs` (VitePress, published at <https://abinest.github.io/docs/>). READMEs stay short: what a package is, how to install or run it, and a link to the docs. Reference material never moves back into a README.
 
 A change affects the docs when it alters behavior that a self-hoster or a plugin developer relies on.
 
+The docs are versioned per minor release line, one branch each:
+
+| Docs branch | Documents |
+| --- | --- |
+| `next` | Behavior that is not released yet: almost every change on the default branch of `abinest/abinest` |
+| `main` | The latest release: fixes to what that release already does |
+| `release/X.Y` | An older, still-supported line |
+
 ## 1. Read the change
 
-Use the diff the user names. Otherwise use the current branch against its base:
+Use the diff the user names. Otherwise use the current branch against its base, which is the default branch (`gh repo view --json defaultBranchRef --jq .defaultBranchRef.name`) unless the user names another:
 
 ```bash
 git fetch origin <base>
@@ -47,15 +55,28 @@ A path outside the table can still matter. Ask whether a self-hoster or plugin d
 
 ## 3. Check each page
 
-Read each candidate page: from a local clone of `abinest/docs` if one is in the session, otherwise with `gh api repos/abinest/docs/contents/<path> --jq .content | base64 -d`. Decide for each page whether it is now wrong, missing something, or still correct. Do not list a page just because the table names it.
+Pick the docs branch from the table above, then read each candidate page on that branch: from a local clone of `abinest/docs` checked out or fetched at that branch, otherwise with `gh api 'repos/abinest/docs/contents/<path>?ref=<branch>' --jq .content | base64 -d`. Another branch may already describe the new behavior or still lack it, so do not judge from whatever branch a local clone happens to be on.
+
+Decide for each page whether it is now wrong, missing something, or still correct. Do not list a page just because the table names it.
 
 ## 4. Report and act
 
-Report, for each affected page: the path, what is now wrong or missing, and the change it needs, in one or two lines. If nothing is affected, say "No docs impact" with one line of reasoning.
+Report the docs branch, then for each affected page: the path, what is now wrong or missing, and the change it needs, in one or two lines. If nothing is affected, say "No docs impact" with one line of reasoning.
 
-Then, depending on what the user wants:
+Compose and Swarm files have copies in `abinest/docs` that must match. When one changed, list its copy as an affected file:
 
-- **The docs repository is available and the user asks for the update:** edit the pages there, on a branch of their own.
-- **Otherwise:** list the pages that need changes in the pull request description, or open an issue in `abinest/docs` with the `create-issue` skill.
-- **Compose or Swarm files changed:** the copies in `abinest/docs` must match. Copy `infra/docker/compose/docker-compose.yml` to `public/self-hosting/docker-compose.yml`, `infra/docker/compose/.env.example` to `public/self-hosting/compose.example.env`, `infra/docker/swarm/stack.yml` to `public/self-hosting/stack.yml`, `infra/docker/swarm/.env.example` to `public/self-hosting/swarm.example.env`, and each `livekit.yaml` to `public/self-hosting/compose/` or `public/self-hosting/swarm/`.
-- **A README changed:** keep only install and run commands in sync with the docs.
+| Source in `abinest/abinest` | Copy in `abinest/docs` |
+| --- | --- |
+| `infra/docker/compose/docker-compose.yml` | `public/self-hosting/docker-compose.yml` |
+| `infra/docker/compose/.env.example` | `public/self-hosting/compose.example.env` |
+| `infra/docker/compose/livekit.yaml` | `public/self-hosting/compose/livekit.yaml` |
+| `infra/docker/swarm/stack.yml` | `public/self-hosting/stack.yml` |
+| `infra/docker/swarm/.env.example` | `public/self-hosting/swarm.example.env` |
+| `infra/docker/swarm/livekit.yaml` | `public/self-hosting/swarm/livekit.yaml` |
+
+If a README changed, check only that its install and run commands still match the docs.
+
+Stop after the report unless the user asks for more. Then:
+
+- **The user asks for the update and a clone of `abinest/docs` is available:** branch from the docs branch, edit the pages and copy the changed files there, and open the pull request against that docs branch.
+- **Otherwise:** list the pages in the pull request description, or open an issue in `abinest/docs` with the `create-issue` skill, naming the docs branch.

@@ -11,20 +11,20 @@ Write a skill that any coding agent can load from its description alone and foll
 
 | The skill is about | Location |
 | --- | --- |
-| Work in every abinest repository (issues, pull requests, comments, docs impact, reviews) | `abinest/ai-marketplace`: `plugins/abinest/skills/<name>/` |
+| Work in every abinest repository (issues, pull requests, comments, docs impact, reviews, agent instruction files, bug reproduction) | `abinest/ai-marketplace`: `plugins/abinest/skills/<name>/` |
 | Code or workflows of one repository | that repository: `.agents/skills/<name>/` |
 
 A skill about one repository never goes into the marketplace, and an organization-wide skill is never copied into a repository. If the location is unclear, ask.
 
 ## 2. Check for overlap
 
-List the skills in the target location and in `abinest/ai-marketplace`. If an existing skill covers the same requests, revise it instead. If two descriptions would both match the same request, narrow one of them.
+List the skills in the target location and in `abinest/ai-marketplace` (`gh api repos/abinest/ai-marketplace/contents/plugins/abinest/skills --jq '.[].name'` without a local clone), and read the descriptions of those that sound close. If an existing skill covers the same requests, revise it instead. If two descriptions would both match the same request, narrow one of them.
 
 When the content is a mechanical rule, check whether a linter, formatter or type check already enforces it. Leave such rules out; mention the tool in one line only if an agent would otherwise fight it.
 
 ## 3. Write it
 
-Start from `template/SKILL.md` in `abinest/ai-marketplace`.
+Start from `template/SKILL.md` in `abinest/ai-marketplace` (`gh api repos/abinest/ai-marketplace/contents/template/SKILL.md --jq .content | base64 -d` without a local clone).
 
 **Frontmatter.** Only these keys, so every agent can load the skill: `name`, `description`, and optionally `license`, `compatibility`, `metadata`.
 
@@ -46,9 +46,13 @@ In `abinest/ai-marketplace`:
 
 - Add a row to the skill table in `README.md`.
 - Add at least one case that should load the skill and one that should not to `plugins/abinest/evals/`, once that folder exists.
+- If the skill should also run in its own context as a Claude Code subagent, add `plugins/abinest/agents/<name>.md`: it preloads the skill with `skills:`, states its tools and what it returns, and holds no procedure of its own. Add a row to the agent table in `README.md`.
 - Run `pnpm lint:skills` and fix what it reports, and add a changeset with `pnpm changeset`.
 
-In another repository, add the skill to the conventions table in its `AGENTS.md`.
+In another repository:
+
+- Add the skill to the conventions table in its `AGENTS.md`.
+- Claude Code reads skills from `.claude/skills/`, not `.agents/skills/`. If `.claude/skills` is not yet a symlink to `../.agents/skills`, say so and offer to create it (`ln -s ../.agents/skills .claude/skills`).
 
 ## 5. Confirm
 

@@ -17,8 +17,9 @@ The target is the repository where the work will be done, not the one the sessio
 | Documentation pages | `abinest/docs` |
 | Plugin index and its build | `abinest/plugin-registry` |
 | Starter files for new plugins | `abinest/plugin-template` |
-| One plugin | that plugin's repository, such as `poll-plugin` |
+| One plugin | that plugin's repository, such as `abinest/poll-plugin` |
 | Shared GitHub Actions workflows | `abinest/gh-actions` |
+| Agent skills, agents and hooks shared by every repository | `abinest/ai-marketplace` |
 | Organization profile and issue templates | `abinest/.github` |
 
 When work spans repositories, open one issue in each. If it belongs to a release, an Epic in `abinest/abinest` is their parent. If the right repository is unclear, ask.

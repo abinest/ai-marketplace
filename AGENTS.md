@@ -5,7 +5,7 @@ Skills follow the [Agent Skills](https://agentskills.io) standard so that other 
 
 ## Scope
 
-- This repository holds only what applies across the organization: issues, pull requests, code comments, docs impact, reviews.
+- This repository holds only what applies across the organization: issues, pull requests, code comments, docs impact, reviews, agent instruction files, bug reproduction.
 - A skill about the code or workflow of one repository lives in that repository under `.agents/skills/`, never here.
 
 ## Layout
