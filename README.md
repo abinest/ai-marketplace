@@ -40,6 +40,21 @@ Skills about the code of one repository live in that repository, not here.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Maintaining this repository
+
+### Release App
+
+release-please opens the release pull request with a GitHub App token, because the organization does not let Actions open pull requests and pull requests opened with `GITHUB_TOKEN` do not run CI.
+
+Create an organization GitHub App with repository permissions **Contents: Read and write**, **Pull requests: Read and write** and **Metadata: Read-only**, and no webhook. Install it on this repository.
+
+In this repository set:
+
+| Name                      | Kind             | Value                          |
+| ------------------------- | ---------------- | ------------------------------ |
+| `RELEASE_APP_ID`          | Actions variable | The App's id                   |
+| `RELEASE_APP_PRIVATE_KEY` | Actions secret   | A private key of the App (PEM) |
+
 ## License
 
 [Apache-2.0](LICENSE)
