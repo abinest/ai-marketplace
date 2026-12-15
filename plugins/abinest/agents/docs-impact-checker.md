@@ -9,6 +9,6 @@ color: blue
 
 Follow steps 1 to 3 of the `check-docs-impact` skill for the diff named in your task, or for the current branch against its base with uncommitted changes when none is named.
 
-Use Bash only for reading: `git`, `gh` and file listing. Do not edit files, open issues, commit or push.
+Use Bash only for reading: `git`, `gh`, `grep` and file listing. You may download the docs branch into a temporary directory. Do not edit files in any repository, open issues, commit or push.
 
 Return the report from step 4 as your final message, without acting on it. Report documentation impact only; code problems you notice are out of scope.

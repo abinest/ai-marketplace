@@ -5,7 +5,7 @@ description: Find which pages of the abinest documentation a change makes wrong 
 
 # Check docs impact
 
-User-facing documentation lives in `abinest/docs` (VitePress, published at <https://abinest.github.io/docs/>). READMEs stay short: what a package is, how to install or run it, and a link to the docs. Reference material never moves back into a README.
+User-facing documentation lives in `abinest/docs`. READMEs stay short: what a package is, how to install or run it, and a link to the docs. Reference material never moves back into a README.
 
 A change affects the docs when it alters behavior that a self-hoster or a plugin developer relies on.
 
@@ -29,35 +29,36 @@ git diff origin/<base>...HEAD
 
 Include uncommitted changes when the user is still working (`git diff HEAD`).
 
-## 2. Map changed paths to pages
+## 2. Find candidate pages
 
-| Change | Pages in `abinest/docs` |
-| --- | --- |
-| `apps/api/src/config/env.schema.ts`, any new or renamed environment variable | `reference/environment-variables.md`, and the feature page under `self-hosting/features/` that uses it |
-| Runtime system settings (settings groups in `@abinest/contracts`) | `self-hosting/system-settings.md`, the related feature page |
-| `infra/docker/compose/**` | `self-hosting/docker-compose.md`; copy the changed files to `public/self-hosting/` (see step 4) |
-| `infra/docker/swarm/**` | `self-hosting/docker-swarm.md`; copy the changed files to `public/self-hosting/` |
-| Docker images, supported Node, PostgreSQL or Redis versions | `self-hosting/requirements.md`, `self-hosting/index.md` |
-| First-admin bootstrap | `self-hosting/first-admin.md` |
-| Migrations, upgrade steps, breaking changes for running instances | `self-hosting/upgrading.md` |
-| Sign-in, password, email verification, calls, plugin admin behavior | the matching page in `self-hosting/features/` |
-| `plugin.json` manifest fields or validation | `plugins/manifest.md` |
-| `packages/plugin-sdk-server` exports or behavior | `plugins/server/*.md` |
-| `packages/plugin-sdk-panel` exports or behavior | `plugins/panel/*.md` |
-| `packages/cli` commands or flags | `reference/cli.md`, `plugins/quickstart.md`, `plugins/packaging.md` |
-| Published packages added, renamed or removed | `reference/packages.md` |
-| `abinest/plugin-template` | `plugins/quickstart.md` |
-| `abinest/gh-actions` plugin release workflow | `plugins/releasing.md` |
-| `abinest/plugin-registry` index format or rules | `plugins/publishing-to-registry.md` |
-| User-visible concepts: hierarchy, roles, rooms, notifications | `guide/concepts.md`, `guide/architecture.md` |
+Work only in `abinest/docs`, on the docs branch from the table above. The code repository contributes the diff and nothing else; do not search it for documentation.
 
-A path outside the table can still matter. Ask whether a self-hoster or plugin developer would notice the change; if yes, find the page that describes that behavior.
+Get that branch locally. With a clone of `abinest/docs`:
+
+```bash
+git -C <clone> fetch origin <branch>
+```
+
+Without one, download it into an empty temporary directory:
+
+```bash
+dir=$(mktemp -d)
+gh api repos/abinest/docs/tarball/<branch> | tar -xz -C "$dir" --strip-components=1
+```
+
+Then find candidates in three passes:
+
+1. **Page list.** List the Markdown pages with their titles: `git -C <clone> grep -m1 -e '^# ' origin/<branch> -- '*.md'`, or `grep -rm1 '^# ' --include='*.md' "$dir"`. The docs are small, so path and title are usually enough to rule pages in or out.
+2. **Identifiers from the diff.** Collect the names a self-hoster or plugin developer would type or see: environment variables, CLI commands and flags, exported symbols, manifest fields, system setting keys, Compose service names, routes, user-visible strings. Search the docs for each with `git -C <clone> grep -n -F -e '<identifier>' origin/<branch> -- '*.md'`, or `grep -rnF --include='*.md' -e '<identifier>' "$dir"`. A removed or renamed identifier that the docs still use is the strongest signal.
+3. **Concepts without a name.** When the change alters behavior that has no searchable name, such as roles, hierarchy, notifications, sign-in or upgrade steps, pick the pages from the list in pass 1.
+
+A page that matches only a generic word is not a candidate.
 
 ## 3. Check each page
 
-Pick the docs branch from the table above, then read each candidate page on that branch: from a local clone of `abinest/docs` checked out or fetched at that branch, otherwise with `gh api 'repos/abinest/docs/contents/<path>?ref=<branch>' --jq .content | base64 -d`. Another branch may already describe the new behavior or still lack it, so do not judge from whatever branch a local clone happens to be on.
+Read each candidate on the same branch checkout, never on whatever branch a local clone happens to be on. Another branch may already describe the new behavior or still lack it.
 
-Decide for each page whether it is now wrong, missing something, or still correct. Do not list a page just because the table names it.
+Decide for each page whether it is now wrong, missing something, or still correct. Do not list a page just because a search matched it.
 
 ## 4. Report and act
 
