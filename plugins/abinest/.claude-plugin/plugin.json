@@ -1,7 +1,7 @@
 {
   "name": "abinest",
   "version": "0.1.0",
-  "description": "Skills for abinest contributors: open issues and pull requests that follow the organization's conventions.",
+  "description": "Skills and agents for abinest contributors: issues, pull requests, code comments, docs impact and convention reviews that follow the organization's rules.",
   "author": {
     "name": "abinest",
     "url": "https://github.com/abinest"
