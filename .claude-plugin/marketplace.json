@@ -1,0 +1,18 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "abinest",
+  "description": "Agent skills, agents and hooks for working on abinest repositories.",
+  "owner": {
+    "name": "abinest",
+    "url": "https://github.com/abinest"
+  },
+  "plugins": [
+    {
+      "name": "abinest",
+      "source": "./plugins/abinest",
+      "description": "Skills for abinest contributors: open issues and pull requests that follow the organization's conventions.",
+      "category": "development",
+      "tags": ["github", "issues", "pull-requests", "conventions"]
+    }
+  ]
+}

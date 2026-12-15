@@ -1,0 +1,13 @@
+{
+  "name": "abinest",
+  "version": "0.0.0",
+  "description": "Skills for abinest contributors: open issues and pull requests that follow the organization's conventions.",
+  "author": {
+    "name": "abinest",
+    "url": "https://github.com/abinest"
+  },
+  "homepage": "https://github.com/abinest/ai-marketplace",
+  "repository": "https://github.com/abinest/ai-marketplace",
+  "license": "Apache-2.0",
+  "keywords": ["abinest", "github", "issues", "pull-requests", "conventions"]
+}
