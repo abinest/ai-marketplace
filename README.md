@@ -36,6 +36,8 @@ To offer the plugin to everyone who opens a repository, add this to the reposito
 | `abinest:code-comments` | Applies the organization's comment rules: no comment by default, only why and never what. |
 | `abinest:check-docs-impact` | Finds the `abinest/docs` pages a change makes wrong or incomplete, and says what each needs. |
 | `abinest:review-conventions` | Reviews a diff against the repository's own written rules and reports each violation with the rule it breaks. |
+| `abinest:agents-md` | Writes or updates a repository's `AGENTS.md` and `CLAUDE.md`: short, verified against the repository, with the Claude Code links. |
+| `abinest:reproduce-bug` | Reproduces a reported bug with a failing test after checking the specs, and reports the cause without fixing it. |
 
 ## Agents
 

@@ -13,14 +13,14 @@ Check a change against the rules the repository itself states, so the author fix
 - A branch: `git fetch origin <base>` then `git diff origin/<base>...HEAD`.
 - Work in progress: `git diff HEAD`, plus untracked files from `git status --short`.
 
-If the user named none of these, use the current branch against its base and include uncommitted changes. Skip generated files, lockfiles and build output.
+If the user named none of these, use the current branch against its base and include uncommitted changes. The base is the default branch (`gh repo view --json defaultBranchRef --jq .defaultBranchRef.name`) unless the user names another. Skip generated files, lockfiles and build output.
 
 ## 2. Collect the rules
 
 Read the rules that apply to the changed files, from the repository under review:
 
-- `AGENTS.md` at the root and every `AGENTS.md` in a directory that contains a changed file. Follow imports such as `@AGENTS.md` in `CLAUDE.md`.
-- Skills in `.agents/skills/*/SKILL.md` whose description names the changed paths or areas. If the repository still has `.claude/rules/*.md`, read those whose `paths` match the changed files.
+- `AGENTS.md` and `CLAUDE.md` at the root and in every directory between the root and a changed file, with the files they import (`@path`). A `CLAUDE.md` may hold rules of its own next to `@AGENTS.md`.
+- Skills in `.agents/skills/*/SKILL.md` whose description names the changed paths or areas. If the repository still has `.claude/rules/*.md`, read those without `paths` and those whose `paths` match a changed file.
 - The `code-comments` skill of this plugin, which applies to every repository.
 
 Do not bring in rules from other repositories or from general practice. If a rule says a linter, formatter or type check enforces something, do not report it: CI already does.

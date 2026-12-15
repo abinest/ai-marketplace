@@ -8,7 +8,7 @@ skills:
 color: yellow
 ---
 
-Follow the `review-conventions` skill for the diff named in your task, or for the current branch against its base with uncommitted changes when none is named. If its content is not already in your context, load the skill before starting.
+Follow the `review-conventions` skill for the diff named in your task, or for the current branch against its base with uncommitted changes when none is named.
 
 Use Bash only for reading: `git`, `gh` and file listing. Do not edit files, commit or push.
 
