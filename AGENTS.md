@@ -13,12 +13,17 @@ Skills follow the [Agent Skills](https://agentskills.io) standard so that other 
 ```
 .claude-plugin/marketplace.json   Claude Code marketplace
 plugins/abinest/                  the only plugin
-  .claude-plugin/plugin.json      Claude Code manifest; release-please owns "version"
+  package.json                    version source for changesets
+  .claude-plugin/plugin.json      Claude Code manifest; its version is synced from package.json
+  CHANGELOG.md                    written by changesets
   skills/<name>/SKILL.md          portable skills
   agents/<name>.md                Claude Code subagents that wrap a skill
 template/SKILL.md                 starting point for a new skill
 scripts/lint-skills.mjs           skill and agent checks
 scripts/check-manifests.mjs       marketplace and manifest consistency
+scripts/sync-plugin-versions.mjs  copies package.json versions into the plugin manifests
+scripts/release.mjs               tags released plugins as <name>--v<version>
+.changeset/                       pending changesets
 ```
 
 ## Writing skills
@@ -36,12 +41,14 @@ Use the `create-skill` skill. Its rules, in short:
 Run before every pull request:
 
 ```bash
-node scripts/lint-skills.mjs
-node scripts/check-manifests.mjs
+pnpm lint:skills
+pnpm check:manifests
 claude plugin validate --strict .
 claude plugin validate --strict ./plugins/abinest
 ```
 
 ## Releases
 
-release-please opens the release pull request from Conventional Commits (`feat:`, `fix:`, `docs:`, ...). Do not edit `version` in a manifest or `CHANGELOG.md` by hand.
+Every pull request that changes what a plugin does adds a changeset (`pnpm changeset`): `minor` for a new skill or agent, `patch` for a fix or a wording change that alters behavior, `major` for a removed or renamed skill. Wording that changes no behavior needs none.
+
+A release is a pull request that runs `pnpm changeset:version`. After it merges, `pnpm release` on an up-to-date `main` tags each new version with `claude plugin tag` and pushes the tag. Do not edit `version` or `CHANGELOG.md` by hand.

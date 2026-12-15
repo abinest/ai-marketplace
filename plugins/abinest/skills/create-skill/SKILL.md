@@ -46,7 +46,7 @@ In `abinest/ai-marketplace`:
 
 - Add a row to the skill table in `README.md`.
 - Add at least one case that should load the skill and one that should not to `plugins/abinest/evals/`, once that folder exists.
-- Run `node scripts/lint-skills.mjs` and fix what it reports.
+- Run `pnpm lint:skills` and fix what it reports, and add a changeset with `pnpm changeset`.
 
 In another repository, add the skill to the conventions table in its `AGENTS.md`.
 

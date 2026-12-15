@@ -2,7 +2,8 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
-const PLUGIN_MANIFESTS = [".claude-plugin/plugin.json", "plugin.json", ".codex-plugin/plugin.json", ".cursor-plugin/plugin.json"];
+import { PLUGIN_MANIFESTS } from "./plugin-manifests.mjs";
+
 const SHARED_FIELDS = ["name", "version", "description", "license"];
 
 const errors = [];
@@ -51,6 +52,18 @@ for (const entry of marketplace?.plugins ?? []) {
   }
   if (entry.description && entry.description !== primary.description) {
     errors.push(`${where}: description differs from ${primaryPath}`);
+  }
+
+  const packagePath = join(entry.source, "package.json");
+  const pkg = existsSync(packagePath) ? readJson(packagePath) : null;
+  if (!existsSync(packagePath)) {
+    errors.push(`${where}: missing package.json, which changesets versions`);
+  } else if (pkg) {
+    for (const field of ["name", "version"]) {
+      if (pkg[field] !== primary[field]) {
+        errors.push(`${packagePath}: ${field} differs from ${primaryPath}; run pnpm changeset:version`);
+      }
+    }
   }
 
   for (const path of others) {

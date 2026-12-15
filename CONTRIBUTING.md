@@ -20,14 +20,21 @@ Ask your agent to use the `create-skill` skill, or follow [AGENTS.md](AGENTS.md)
 ## Before opening a pull request
 
 ```bash
-node scripts/lint-skills.mjs
-node scripts/check-manifests.mjs
+pnpm install
+pnpm lint:skills
+pnpm check:manifests
 claude plugin validate --strict .
 claude plugin validate --strict ./plugins/abinest
 ```
 
 CI runs the same checks.
 
-## Commits and releases
+## Changesets
 
-Use [Conventional Commits](https://www.conventionalcommits.org): `feat:` for a new skill or behavior, `fix:` for a correction, `docs:` for wording that does not change behavior. release-please turns them into the version and changelog. Do not edit either by hand.
+If your change alters what a plugin does, run `pnpm changeset`, pick the plugin and the bump, and describe the change for someone who uses the plugin:
+
+- `minor`: a new skill or agent
+- `patch`: a fix, or wording that changes how a skill behaves
+- `major`: a skill or agent removed or renamed
+
+Maintainers release by running `pnpm changeset:version` in a pull request, then `pnpm release` on `main` after it merges.
